@@ -3,15 +3,15 @@
 
 export const site = {
   name: 'Clancy Lab',
-  // TODO: confirm the PI's name as it should appear publicly.
-  pi: 'Dr Danielle Clancy',
+  pi: 'Dr Danielle M. Clancy',
   piShort: 'Danielle Clancy',
   url: 'https://clancy-lab.netlify.app', // TODO: final domain
   // Draft: not in Google until launch. Also remove X-Robots-Tag in netlify.toml.
   indexable: false,
   // Which provisional mark from src/assets/logos/ to show (K11–K16). Logo is not final.
   logo: 'K14' as 'K11' | 'K12' | 'K13' | 'K14' | 'K15' | 'K16',
-  email: '', // TODO: PI or lab email, e.g. firstname.lastname@ed.ac.uk
+  // Draft: Sam's address for now. TODO: replace with the PI's University email before launch.
+  email: 'hello@samdetry.be',
   centre: { name: 'Centre for Inflammation Research', url: 'https://inflammation-research.ed.ac.uk/' },
   institute: { name: 'Institute for Regeneration and Repair', url: 'https://regeneration-repair.ed.ac.uk/' },
   university: { name: 'The University of Edinburgh', url: 'https://www.ed.ac.uk/' },
