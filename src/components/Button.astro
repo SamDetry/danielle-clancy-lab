@@ -1,0 +1,11 @@
+---
+interface Props { href: string; variant?: 'primary' | 'outline' | 'light'; external?: boolean; className?: string }
+const { href, variant = 'primary', external = false, className = '' } = Astro.props;
+const styles = {
+  primary: 'bg-forth text-sandstone border-forth hover:bg-forth-dark',
+  outline: 'border-forth text-forth hover:bg-forth hover:text-sandstone',
+  light: 'border-sandstone text-sandstone hover:bg-sandstone hover:text-forth',
+};
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a href={href} {...ext} class:list={['inline-flex min-h-11 items-center gap-2 rounded-sm border-2 px-5 py-2 font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gorse focus-visible:ring-offset-2', styles[variant], className]}><slot /></a>

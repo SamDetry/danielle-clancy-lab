@@ -1,0 +1,88 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Container from '@/components/Container.astro';
+import Section from '@/components/Section.astro';
+import Button from '@/components/Button.astro';
+import Logo from '@/components/Logo.astro';
+import Icon from '@/components/Icon.astro';
+import NewsList from '@/components/NewsList.astro';
+import JoinCta from '@/components/JoinCta.astro';
+import { site } from '@/data/site';
+import { pathFor, type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { locale, t } = useLocale(Astro.url);
+const h = t.home;
+const partners = [site.university, site.institute, site.centre, { name: site.funder.name, url: site.funder.url }];
+---
+<Layout page={page}>
+  <section class="relative overflow-hidden border-b border-forth/10">
+    <div class="grid-texture pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <Container size="xl" className="relative grid items-center gap-10 py-16 md:grid-cols-[1.25fr_1fr] md:py-28">
+      <div>
+        <p class="eyebrow text-gorse-dark">{h.eyebrow}</p>
+        <h1 class="mt-4 text-6xl md:text-8xl">{site.name}</h1>
+        <p class="mt-3 font-serif text-2xl italic text-forth/80 md:text-3xl">{t.tagline}</p>
+        <p class="mt-8 max-w-xl text-lg text-whinstone/85 md:text-xl">{h.lead}</p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <Button href={pathFor(locale, 'research')}>{h.ctaResearch} <Icon name="arrow" /></Button>
+          <Button href={pathFor(locale, 'join')} variant="outline">{h.ctaJoin}</Button>
+        </div>
+      </div>
+      <div class="flex justify-center text-forth md:justify-end">
+        <Logo className="h-64 w-64 md:h-[26rem] md:w-[26rem]" label={t.ui.ogAlt} />
+      </div>
+    </Container>
+  </section>
+
+  <Section eyebrow="01 · Research" title={h.researchTitle} intro={h.researchIntro}>
+    <ol class="grid gap-px overflow-hidden rounded-sm border border-forth/15 bg-forth/15 md:grid-cols-3">
+      {t.research.themes.map((th, i) => (
+        <li class="flex flex-col bg-sandstone p-7">
+          <p class="eyebrow text-gorse-dark">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-3 text-2xl">{th.title}</h3>
+          <p class="mt-3 flex-1 text-whinstone/80">{th.summary}</p>
+          <a href={`${pathFor(locale, 'research')}#${th.id}`} class="mt-6 inline-flex items-center gap-2 font-medium text-forth underline-offset-4 hover:underline">{t.ui.readMore}<span class="sr-only">: {th.title}</span> <Icon name="arrow" className="h-4 w-4" /></a>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section eyebrow="02 · Approach" title={h.approachTitle} intro={h.approachIntro} background="white">
+    <ol class="grid gap-8 md:grid-cols-4">
+      {t.research.approaches.map((ap, i) => (
+        <li class="border-t-2 border-forth pt-4">
+          <p class="font-mono text-sm text-gorse-dark">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-xl">{ap.title}</h3>
+          <p class="mt-2 text-sm text-whinstone/80">{ap.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section eyebrow="03 · The lab">
+    <div class="grid gap-10 md:grid-cols-[1fr_1fr]">
+      <div>
+        <h2 class="text-4xl md:text-5xl">{h.newLabTitle}</h2>
+        <p class="mt-5 text-lg text-whinstone/85">{h.newLabText}</p>
+        <div class="mt-8"><Button href={pathFor(locale, 'people')} variant="outline">{t.nav.people}</Button></div>
+      </div>
+      <div>
+        <p class="eyebrow text-whinstone/60">{h.supportedBy}</p>
+        <ul class="mt-4 divide-y divide-forth/15 border-y border-forth/15">
+          {partners.map((p) => (
+            <li><a href={p.url} target="_blank" rel="noopener" class="flex items-center justify-between py-4 font-serif text-xl text-forth hover:text-forth-dark">{p.name}<Icon name="external" className="h-4 w-4 text-whinstone/50" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section eyebrow="04 · News" title={h.newsTitle} background="white">
+    <NewsList items={t.news.items.slice(0, 3)} empty={t.news.empty} />
+    <a href={pathFor(locale, 'news')} class="mt-6 inline-flex items-center gap-2 font-medium text-forth underline-offset-4 hover:underline">{t.ui.allNews} <Icon name="arrow" className="h-4 w-4" /></a>
+  </Section>
+
+  <JoinCta />
+</Layout>

@@ -1,0 +1,21 @@
+---
+import { allRoutes, type Locale, type PageKey } from '@/i18n';
+import Home from '@/views/Home.astro';
+import Research from '@/views/Research.astro';
+import People from '@/views/People.astro';
+import Publications from '@/views/Publications.astro';
+import News from '@/views/News.astro';
+import Join from '@/views/Join.astro';
+import Contact from '@/views/Contact.astro';
+import Privacy from '@/views/Privacy.astro';
+
+export function getStaticPaths() {
+  return allRoutes();
+}
+
+interface Props { locale: Locale; page: PageKey }
+const { page } = Astro.props;
+const views = { home: Home, research: Research, people: People, publications: Publications, news: News, join: Join, contact: Contact, privacy: Privacy };
+const View = views[page];
+---
+<View page={page} />

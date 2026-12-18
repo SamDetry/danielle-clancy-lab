@@ -1,0 +1,19 @@
+---
+import type { NewsItem } from '@/i18n/en';
+interface Props { items: NewsItem[]; empty: string }
+const { items, empty } = Astro.props;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+{items.length === 0 ? <p class="text-whinstone/70">{empty}</p> : (
+  <ol class="divide-y divide-forth/15 border-y border-forth/15">
+    {items.map((n) => (
+      <li class="grid gap-2 py-6 md:grid-cols-[11rem_1fr] md:gap-8">
+        <p class="eyebrow pt-1 text-whinstone/60">{n.date ? <time datetime={n.date}>{fmt(n.date)}</time> : '—'}</p>
+        <div>
+          <h3 class="text-2xl">{n.link ? <a href={n.link} class="underline-offset-4 hover:underline">{n.title}</a> : n.title}</h3>
+          <p class="mt-2 max-w-2xl text-whinstone/80">{n.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+)}

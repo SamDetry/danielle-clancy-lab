@@ -1,0 +1,11 @@
+---
+// Marks content the lab still has to supply. Remove once filled in.
+import { useLocale } from '@/i18n/use';
+interface Props { className?: string }
+const { className = '' } = Astro.props;
+const { t } = useLocale(Astro.url);
+---
+<div class:list={['placeholder rounded-sm p-5 text-whinstone/80', className]}>
+  <p class="eyebrow mb-1 text-gorse-dark">{t.ui.placeholder}</p>
+  <slot />
+</div>

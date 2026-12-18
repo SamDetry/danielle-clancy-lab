@@ -1,0 +1,46 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { t } = useLocale(Astro.url);
+const pub = t.publications;
+const full = (['orcid', 'scholar', 'pubmed'] as const).map((k) => ({ label: t.people.profileLinks[k], href: site.profiles[k] }));
+// Bold the PI's surname in author lists.
+const authors = (s: string) => s.replace(/(Clancy\s+[A-Z]{1,3})/g, '<strong class="font-semibold">$1</strong>');
+---
+<Layout page={page} title={pub.title} description={`Selected publications from the ${site.name}.`}>
+  <PageHeader title={pub.title} intro={pub.intro} />
+  <Section title={pub.selectedTitle}>
+    {pub.items.length === 0 ? (
+      <Placeholder><p>{pub.empty} Add papers in the site editor (authors, title, journal, year, DOI link).</p></Placeholder>
+    ) : (
+      <ol class="divide-y divide-forth/15 border-y border-forth/15">
+        {pub.items.map((it) => (
+          <li class="grid gap-2 py-6 md:grid-cols-[5rem_1fr] md:gap-8">
+            <p class="font-mono text-gorse-dark">{it.year}</p>
+            <div>
+              <h3 class="text-2xl">{it.url ? <a href={it.url} target="_blank" rel="noopener" class="underline-offset-4 hover:underline">{it.title}</a> : it.title}</h3>
+              <p class="mt-2 text-whinstone/80" set:html={authors(it.authors)} />
+              <p class="mt-1 italic text-whinstone/70">{it.journal}</p>
+              {it.note && <p class="mt-2 text-sm text-forth">{it.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </Section>
+  <Section title={pub.fullListTitle} background="white">
+    <ul class="flex flex-wrap gap-3">
+      {full.map((l) => l.href
+        ? <li><a href={l.href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-forth/30 px-4 text-forth hover:border-forth">{l.label} <Icon name="external" className="h-4 w-4" /></a></li>
+        : <li class="placeholder inline-flex min-h-11 items-center rounded-sm px-4 text-sm text-whinstone/60">{l.label}: link to come</li>)}
+    </ul>
+  </Section>
+</Layout>

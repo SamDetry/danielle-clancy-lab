@@ -1,0 +1,106 @@
+# Decap CMS: the lab edits news, people, publications, positions and research text at /admin.
+# Login via Netlify Identity (email + password). Each save is a commit on main; Netlify publishes it in about a minute.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: "content: {{collection}} \"{{slug}}\" updated via CMS"
+
+locale: en
+# Local testing: `npx decap-server` in the repo, then /admin on localhost.
+local_backend: true
+publish_mode: simple
+site_url: https://clancy-lab.netlify.app
+display_url: https://clancy-lab.netlify.app
+logo_url: /favicon.svg
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: lab
+    label: Website content
+    editor:
+      preview: false
+    files:
+      - label: Lab content
+        name: lab
+        file: src/content/lab.json
+        fields:
+          - label: News
+            name: news
+            widget: list
+            summary: "{{fields.date}} {{fields.title}}"
+            fields:
+              - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Link (optional), name: link, widget: string, required: false }
+          - label: Open positions (leave empty when nothing is open)
+            name: openings
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Deadline, name: deadline, widget: datetime, format: "YYYY-MM-DD", date_format: "D MMMM YYYY", time_format: false, required: false }
+              - { label: Link to advert, name: link, widget: string, required: false }
+          - label: Text shown when there are no open positions
+            name: noOpenings
+            widget: text
+          - label: Team members
+            name: team
+            widget: list
+            summary: "{{fields.name}}, {{fields.role}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Short bio, name: bio, widget: text, required: false }
+              - { label: Photo, name: photo, widget: image, required: false }
+              - { label: Link (optional), name: link, widget: string, required: false }
+          - label: Alumni
+            name: alumni
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role in the lab and where they went, name: role, widget: string }
+          - label: Selected publications
+            name: publications
+            widget: list
+            summary: "{{fields.year}} {{fields.title}}"
+            fields:
+              - { label: Authors, name: authors, widget: string, hint: "e.g. Smith J, Clancy D, Jones K. The PI's name is shown in bold." }
+              - { label: Title, name: title, widget: string }
+              - { label: Journal, name: journal, widget: string }
+              - { label: Year, name: year, widget: string }
+              - { label: Link (DOI), name: url, widget: string, required: false }
+              - { label: Note (optional), name: note, widget: string, required: false }
+          - label: PI biography (paragraphs)
+            name: piBio
+            widget: list
+            field: { label: Paragraph, name: paragraph, widget: text }
+          - label: Home page, intro sentence
+            name: homeLead
+            widget: text
+          - label: Home page, "A new lab in Edinburgh"
+            name: newLabText
+            widget: text
+          - label: Research page, intro
+            name: researchIntro
+            widget: text
+          - label: Research themes
+            name: themes
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Anchor (short, no spaces), name: id, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Questions, name: questions, widget: list, field: { label: Question, name: question, widget: string } }
+          - label: Approaches / methods
+            name: approaches
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }

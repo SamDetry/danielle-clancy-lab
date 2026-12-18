@@ -1,0 +1,22 @@
+---
+import Container from './Container.astro';
+interface Props {
+  title?: string;
+  intro?: string;
+  eyebrow?: string;
+  id?: string;
+  className?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  background?: 'sandstone' | 'white' | 'mist';
+}
+const { title, intro, eyebrow, id, className = '', size = 'lg', background = 'sandstone' } = Astro.props;
+const bg = { sandstone: 'bg-sandstone', white: 'bg-white/60', mist: 'bg-mist-light' };
+---
+<section id={id} class:list={['scroll-mt-24 py-16 md:py-24', bg[background], className]}>
+  <Container size={size}>
+    {eyebrow && <p class="eyebrow text-gorse-dark">{eyebrow}</p>}
+    {title && <h2 class="mt-2 text-4xl md:text-5xl">{title}</h2>}
+    {intro && <p class="mt-5 max-w-2xl text-lg text-whinstone/80">{intro}</p>}
+    <div class:list={[(title || intro) && 'mt-12']}><slot /></div>
+  </Container>
+</section>

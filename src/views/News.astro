@@ -1,0 +1,15 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import NewsList from '@/components/NewsList.astro';
+import { type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { t } = useLocale(Astro.url);
+---
+<Layout page={page} title={t.news.title} description={t.news.intro}>
+  <PageHeader title={t.news.title} intro={t.news.intro} />
+  <Section><NewsList items={t.news.items} empty={t.news.empty} /></Section>
+</Layout>

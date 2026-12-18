@@ -1,0 +1,70 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import Button from '@/components/Button.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { pathFor, type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { locale, t } = useLocale(Astro.url);
+const j = t.join;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Layout page={page} title={j.title} description={j.intro}>
+  <PageHeader eyebrow="Careers" title={j.title} intro={j.intro} />
+  <Section eyebrow="Now" title={j.openTitle}>
+    {j.openings.length === 0 ? (
+      <p class="max-w-3xl rounded-sm border-l-4 border-gorse bg-white/60 p-6 text-lg text-whinstone/85">{j.noOpenings}</p>
+    ) : (
+      <ul class="space-y-4">
+        {j.openings.map((o) => (
+          <li class="rounded-sm border border-forth/20 bg-white/60 p-6">
+            <h3 class="text-2xl">{o.title}</h3>
+            {o.deadline && <p class="eyebrow mt-1 text-gorse-dark">Deadline: {fmt(o.deadline)}</p>}
+            <p class="mt-3 text-whinstone/85">{o.summary}</p>
+            {o.link && <div class="mt-4"><Button href={o.link} external>Details and how to apply <Icon name="external" className="h-4 w-4" /></Button></div>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </Section>
+  <Section eyebrow="Roles" title={j.rolesTitle} background="white">
+    <dl class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {j.roles.map((r) => (
+        <div class="border-t border-forth/30 pt-4">
+          <dt class="font-serif text-2xl text-forth">{r.title}</dt>
+          <dd class="mt-2 text-whinstone/85">{r.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+  <Section>
+    <div class="grid gap-12 md:grid-cols-2">
+      <div>
+        <h2 class="text-3xl md:text-4xl">{j.offerTitle}</h2>
+        <ul class="mt-6 space-y-4">
+          {j.offer.map((o) => <li class="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-gorse-dark" /><span>{o}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-3xl md:text-4xl">{j.lookTitle}</h2>
+        <p class="mt-6 text-lg text-whinstone/85">{j.lookText}</p>
+        <h2 class="mt-12 text-3xl md:text-4xl">{j.cultureTitle}</h2>
+        <ul class="mt-6 space-y-3">
+          {j.culture.map((c) => <li class="border-l-2 border-gorse pl-4">{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <Section eyebrow="Apply" title={j.howTitle} background="mist">
+    <p class="max-w-3xl text-lg text-whinstone/85">{j.howText}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {site.email ? <Button href={`mailto:${site.email}?subject=Joining%20the%20Clancy%20Lab`}><Icon name="mail" /> Email {site.piShort.split(' ')[0]}</Button>
+        : <Button href={pathFor(locale, 'contact')}><Icon name="mail" /> Contact</Button>}
+      <Button href={j.vacancies.url} variant="outline" external>{j.vacancies.label} <Icon name="external" className="h-4 w-4" /></Button>
+    </div>
+  </Section>
+</Layout>

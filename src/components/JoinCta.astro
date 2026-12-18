@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+import Container from './Container.astro';
+import { pathFor } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+const { locale, t } = useLocale(Astro.url);
+---
+<section class="relative overflow-hidden bg-forth py-16 text-sandstone md:py-20">
+  <div class="grid-texture-dark pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <Container className="relative grid items-end gap-8 md:grid-cols-[1.4fr_auto]">
+    <div>
+      <h2 class="text-4xl !text-sandstone md:text-5xl">{t.home.joinTitle}</h2>
+      <p class="mt-4 max-w-2xl text-lg text-sandstone/85">{t.home.joinText}</p>
+    </div>
+    <div><Button href={pathFor(locale, 'join')} variant="light">{t.home.joinCta}</Button></div>
+  </Container>
+</section>

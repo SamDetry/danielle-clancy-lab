@@ -1,0 +1,83 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/data/site';
+import { baseGraph } from '@/data/schema';
+import { type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Extra schema.org objects for this page. */
+  schema?: Record<string, unknown>[];
+  page?: PageKey;
+}
+
+const { t } = useLocale(Astro.url);
+const { title, description = t.description, schema = [], page } = Astro.props;
+const fullTitle = title ? `${title} | ${t.titleSuffix}` : t.homeTitle;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImageUrl = new URL('/og.png', site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, inLanguage: t.htmlLang, publisher: { '@id': `${site.url}/#lab` } },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: t.htmlLang,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#lab` },
+    },
+    ...baseGraph(ogImageUrl),
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f4efe6" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={t.ui.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // Netlify Identity: invite and password links land on the site; forward them to /admin.
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+        location.replace('/admin/' + location.hash);
+      }
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col font-sans text-whinstone antialiased">
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">{t.ui.skip}</a>
+    <Header page={page ?? 'home'} />
+    <main id="content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

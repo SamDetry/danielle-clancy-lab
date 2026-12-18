@@ -1,0 +1,13 @@
+---
+import Container from './Container.astro';
+interface Props { title: string; intro?: string; eyebrow?: string }
+const { title, intro, eyebrow } = Astro.props;
+---
+<section class="relative overflow-hidden border-b border-forth/10 bg-sandstone">
+  <div class="grid-texture pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <Container size="lg" className="relative py-16 md:py-24">
+    {eyebrow && <p class="eyebrow text-gorse-dark">{eyebrow}</p>}
+    <h1 class="mt-2 text-5xl md:text-7xl">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg text-whinstone/80 md:text-xl">{intro}</p>}
+  </Container>
+</section>

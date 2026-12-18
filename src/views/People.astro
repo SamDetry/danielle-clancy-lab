@@ -1,0 +1,58 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Section from '@/components/Section.astro';
+import PhotoPlaceholder from '@/components/PhotoPlaceholder.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Icon from '@/components/Icon.astro';
+import { site } from '@/data/site';
+import { pathFor, type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { locale, t } = useLocale(Astro.url);
+const p = t.people;
+const links = (Object.keys(site.profiles) as (keyof typeof site.profiles)[])
+  .map((k) => ({ label: p.profileLinks[k], href: site.profiles[k] }));
+---
+<Layout page={page} title={p.title} description={`${site.pi} and the members of the ${site.name}.`}>
+  <PageHeader title={p.title} intro={p.intro} />
+  <Section eyebrow={p.piTitle}>
+    <div class="grid gap-10 md:grid-cols-[minmax(0,22rem)_1fr]">
+      <PhotoPlaceholder label={`Portrait: ${site.pi}`} className="aspect-[4/5]" />
+      <div>
+        <h2 class="text-4xl md:text-5xl">{site.pi}</h2>
+        <p class="mt-2 text-lg text-forth/80">{p.piRole}</p>
+        <div class="mt-6 space-y-4 text-lg text-whinstone/85">
+          {p.piBio.map((para) => para.startsWith('TODO') ? <Placeholder><p>{para.replace(/^TODO:\s*/, '')}</p></Placeholder> : <p>{para}</p>)}
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {links.map((l) => l.href
+            ? <li><a href={l.href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-2 rounded-sm border border-forth/30 px-4 text-forth hover:border-forth">{l.label} <Icon name="external" className="h-4 w-4" /></a></li>
+            : <li class="placeholder inline-flex min-h-11 items-center rounded-sm px-4 text-sm text-whinstone/60">{l.label}: link to come</li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <Section eyebrow="The group" title={p.teamTitle} background="white">
+    {p.team.length === 0 ? (
+      <p class="text-lg text-whinstone/80">{p.teamEmpty.replace(' See how to join.', ' ')}<a href={pathFor(locale, 'join')} class="font-medium text-forth underline underline-offset-4">See how to join.</a></p>
+    ) : (
+      <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {p.team.map((m) => (
+          <li>
+            {m.photo ? <img src={m.photo} alt={m.name} class="aspect-[4/5] w-full rounded-sm object-cover" loading="lazy" /> : <PhotoPlaceholder label={m.name} className="aspect-[4/5]" />}
+            <h3 class="mt-4 text-2xl">{m.link ? <a href={m.link} class="hover:underline">{m.name}</a> : m.name}</h3>
+            <p class="eyebrow mt-1 text-gorse-dark">{m.role}</p>
+            {m.bio && <p class="mt-2 text-whinstone/80">{m.bio}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </Section>
+  {p.alumni.length > 0 && (
+    <Section title={p.alumniTitle}>
+      <ul class="grid gap-2 md:grid-cols-2">{p.alumni.map((m) => <li><strong class="font-medium">{m.name}</strong>, {m.role}</li>)}</ul>
+    </Section>
+  )}
+</Layout>

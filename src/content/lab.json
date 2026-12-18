@@ -1,0 +1,72 @@
+{
+  "homeLead": "We study how immune cells read and relay signals, from the atomic structure of signalling proteins to their behaviour in cells and in vivo.",
+  "newLabText": "The Clancy Lab is a new independent research group, funded by a Wellcome Career Development Award. We are based in the Centre for Inflammation Research, part of the Institute for Regeneration and Repair at the University of Edinburgh BioQuarter.",
+  "researchIntro": "We investigate the molecular mechanisms that regulate immune cell signalling, combining structural and cell biology approaches with in vivo models.",
+  "themes": [
+    {
+      "id": "structure",
+      "title": "Building blocks of immune signalling",
+      "summary": "We produce immune signalling proteins and complexes and determine their structures, to see how they recognise partners, assemble and change shape when they are switched on or off.",
+      "questions": [
+        "How do signalling proteins assemble into active complexes?",
+        "Which conformational changes turn a signal on, and which turn it off?"
+      ]
+    },
+    {
+      "id": "cells",
+      "title": "From structure to cell",
+      "summary": "Structures suggest mechanisms; cells tell us whether they matter. We test structure-guided mutations and tools in immune cells to link molecular detail to cell behaviour.",
+      "questions": [
+        "Do the interfaces we see in structures control signalling in immune cells?",
+        "How is the strength and timing of a signal tuned?"
+      ]
+    },
+    {
+      "id": "inflammation",
+      "title": "Signalling in inflammation",
+      "summary": "Working within the Centre for Inflammation Research, we use in vivo models to ask how these mechanisms shape inflammation and its resolution, and where they could be targeted.",
+      "questions": [
+        "What happens in tissue when signalling control is lost?",
+        "Which molecular steps are promising points for intervention?"
+      ]
+    }
+  ],
+  "approaches": [
+    {
+      "title": "Protein production and biochemistry",
+      "text": "Expression and purification of signalling proteins and complexes; binding and activity assays."
+    },
+    {
+      "title": "Structural biology and cryo-EM",
+      "text": "Single-particle cryo-electron microscopy and complementary structural methods."
+    },
+    {
+      "title": "Cell and molecular biology",
+      "text": "Structure-guided mutants, genetic tools and signalling read-outs in immune cells."
+    },
+    {
+      "title": "Immunology and in vivo models",
+      "text": "Testing mechanisms in models of inflammation, with Edinburgh BioQuarter facilities and collaborators."
+    }
+  ],
+  "piBio": [
+    "TODO: Short biography. Where Danielle trained (PhD, postdoctoral work), the questions and techniques that led to this lab, and what drew them to Edinburgh.",
+    "Danielle leads the Clancy Lab at the Centre for Inflammation Research, funded by a Wellcome Career Development Award."
+  ],
+  "team": [],
+  "alumni": [],
+  "publications": [],
+  "news": [
+    {
+      "date": "2026-12-17",
+      "title": "Research Assistant applications closed",
+      "text": "Thank you to everyone who applied for our four-year Research Assistant position. We are now reviewing applications."
+    },
+    {
+      "title": "The Clancy Lab is funded by Wellcome",
+      "text": "The lab is funded by a Wellcome Career Development Award to study the molecular mechanisms that regulate immune cell signalling."
+    }
+  ],
+  "openings": [],
+  "noOpenings": "There are no open positions right now. Applications for our Research Assistant post closed on 17 December 2026. We still welcome informal enquiries."
+}

@@ -1,0 +1,39 @@
+---
+import Navigation from './Navigation.astro';
+import Logo from './Logo.astro';
+import { site } from '@/data/site';
+import { navOrder, pathFor, type PageKey } from '@/i18n';
+import { useLocale } from '@/i18n/use';
+interface Props { page: PageKey }
+const { page } = Astro.props;
+const { locale, t } = useLocale(Astro.url);
+const items = navOrder.map((key) => ({ label: t.nav[key], href: pathFor(locale, key), active: key === page }));
+---
+<header class="sticky top-0 z-50 border-b border-forth/10 bg-sandstone/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3" aria-label={t.ui.mainMenu}>
+    <a href={pathFor(locale, 'home')} class="flex items-center gap-3 text-forth" aria-label={t.ui.homeLink}>
+      <Logo className="h-11 w-11" />
+      <span class="leading-tight">
+        <span class="block font-serif text-2xl">{site.name}</span>
+        <span class="eyebrow block text-[0.68rem] text-whinstone/60">University of Edinburgh</span>
+      </span>
+    </a>
+    <div class="hidden lg:block"><Navigation items={items} /></div>
+    <button class="rounded-sm p-2 text-forth lg:hidden" aria-label={t.ui.menuOpen} data-close-label={t.ui.menuClose} aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-button">
+      <svg class="h-7 w-8" fill="none" stroke="currentColor" viewBox="0 0 32 24" aria-hidden="true"><path stroke-width="1.6" d="M3 7h26M3 17h26" /></svg>
+    </button>
+  </nav>
+  <div class="hidden border-t border-forth/10 lg:hidden" id="mobile-menu">
+    <div class="px-3 py-4"><Navigation items={items} variant="mobile" /></div>
+  </div>
+</header>
+<script>
+  const button = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const openLabel = button?.getAttribute('aria-label') ?? '';
+  button?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? (button.dataset.closeLabel ?? '') : openLabel);
+  });
+</script>

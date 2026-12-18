@@ -1,0 +1,10 @@
+---
+import { useLocale } from '@/i18n/use';
+interface Props { label?: string; className?: string }
+const { t } = useLocale(Astro.url);
+const { label = t.ui.photoPlaceholder, className = 'aspect-[4/3]' } = Astro.props;
+---
+<figure class:list={['placeholder relative flex items-end overflow-hidden rounded-sm', className]}>
+  <div class="grid-texture absolute inset-0" aria-hidden="true"></div>
+  <figcaption class="eyebrow relative p-4 text-gorse-dark">{label}</figcaption>
+</figure>
